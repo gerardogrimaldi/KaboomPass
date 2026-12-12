@@ -43,14 +43,13 @@ const es = {
   menu: 'Menú',
   bombsOf: (n: string) => `Bombas de ${n}`,
   rules: [
-    'Cada jugador esconde 3 bombas en la grilla, en secreto.',
-    'En cada ronda los dos eligen una casilla a escondidas. Después se revelan juntas.',
-    'Casilla segura: +1 punto.',
-    'Bomba del otro: ¡KABOOM! Perdés 1 de tus 3 vidas.',
-    'Si los dos eligen la misma casilla, chocan y nadie suma.',
-    'Nunca podés pisar tus propias bombas.',
-    'Gana el que tenga más puntos cuando solo quedan bombas, o el último con vidas.',
-  ],
+    ['🙈', 'Cada uno esconde <b>3 bombas</b> en secreto.'],
+    ['👣', 'En cada ronda los dos eligen una casilla <b>a la vez</b>.'],
+    ['⭐', 'Casilla segura: <b>+1 punto</b>.'],
+    ['💥', 'Bomba del otro: <b>perdés 1 vida</b> (tenés 3).'],
+    ['⚡', 'Misma casilla: chocan y nadie suma.'],
+    ['🏆', 'Gana quien tenga más puntos cuando solo quedan bombas.'],
+  ] as [string, string][],
 };
 
 const en: typeof es = {
@@ -96,13 +95,12 @@ const en: typeof es = {
   menu: 'Menu',
   bombsOf: (n) => `${n}'s bombs`,
   rules: [
-    'Each player hides 3 bombs on the grid, in secret.',
-    'Every round both pick a cell in secret. Then both are revealed together.',
-    'Safe cell: +1 point.',
-    "Opponent's bomb: KABOOM! You lose 1 of your 3 lives.",
-    'If you both pick the same cell, you clash and nobody scores.',
-    'You can never step on your own bombs.',
-    'Most points when only bombs are left wins, or the last one with lives.',
+    ['🙈', 'Each player hides <b>3 bombs</b> in secret.'],
+    ['👣', 'Every round you both pick a cell <b>at the same time</b>.'],
+    ['⭐', 'Safe cell: <b>+1 point</b>.'],
+    ['💥', "Opponent's bomb: <b>lose 1 life</b> (you have 3)."],
+    ['⚡', 'Same cell: you clash and nobody scores.'],
+    ['🏆', 'Most points when only bombs are left wins.'],
   ],
 };
 

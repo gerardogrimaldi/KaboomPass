@@ -20,7 +20,6 @@ import { buzz, isMuted, sfx, toggleMute } from './ui/sound.ts';
 type Mode = 'pvp' | 'cpu';
 type Screen =
   | { s: 'title' }
-  | { s: 'howto' }
   | { s: 'names' }
   | { s: 'curtain'; player: PlayerId; then: 'setup' | 'pick' }
   | { s: 'setup'; player: PlayerId; sel: number[] }
@@ -226,18 +225,14 @@ function view(): string {
           <h1 class="logo"><span>KABOOM</span><span>PASS</span></h1>
           <p class="tagline">${T.tagline}</p>
         </div>
+        <div class="rules-card">
+          <h3>${T.howTo}</h3>
+          <ul>${T.rules.map(([ico, txt]) => `<li><span class="ri">${ico}</span><span>${txt}</span></li>`).join('')}</ul>
+        </div>
         <div class="menu">
           <button class="big b0" data-act="pvp"><span>${T.twoPlayers}</span><small>${T.twoPlayersSub}</small></button>
           <button class="big b1" data-act="cpu"><span>${T.vsCpu}</span><small>${T.vsCpuSub}</small></button>
-          <button class="link" data-act="howto">${T.howTo}</button>
         </div>
-      </div>`;
-
-    case 'howto':
-      return `<div class="screen howto">
-        <h2>${T.howTo}</h2>
-        <ol>${T.rules.map((r) => `<li>${r}</li>`).join('')}</ol>
-        <button class="big" data-act="menu">${T.back}</button>
       </div>`;
 
     case 'names':
@@ -429,9 +424,6 @@ app.addEventListener('click', (e) => {
     case 'mute':
       toggleMute();
       return render();
-    case 'howto':
-      sfx.tap();
-      return go({ s: 'howto' });
     case 'menu':
       sfx.tap();
       return go({ s: 'title' });

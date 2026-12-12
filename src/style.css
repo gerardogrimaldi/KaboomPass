@@ -98,29 +98,40 @@ h2 { margin: 0; font-size: 1.55rem; line-height: 1.15; text-align: center; font-
 
 /* ---------- title ---------- */
 .title { justify-content: space-evenly; }
-.logo-wrap { margin-top: 4vh; display: flex; flex-direction: column; align-items: center; }
+.logo-wrap { margin-top: 2vh; display: flex; flex-direction: column; align-items: center; }
 .logo-bombs { display: flex; gap: 4px; margin-bottom: -18px; }
-.lb { width: 96px; height: 96px; display: block; animation: bob 2.4s ease-in-out infinite; }
+.lb { width: clamp(60px, 10dvh, 96px); height: clamp(60px, 10dvh, 96px); display: block; animation: bob 2.4s ease-in-out infinite; }
 .lb.r { animation-delay: -1.2s; }
 .lb.l svg { transform: rotate(-12deg); }
 .lb.r svg { transform: scaleX(-1) rotate(-12deg); }
 @keyframes bob { 50% { transform: translateY(-10px); } }
 .logo { margin: 0; display: flex; flex-direction: column; align-items: center; line-height: 0.82; font-weight: 800; letter-spacing: 1px; }
 .logo span {
-  font-size: clamp(3.6rem, 19vw, 5.4rem);
+  font-size: min(19vw, 9dvh, 5.4rem);
   color: var(--gold);
   -webkit-text-stroke: 7px var(--ink);
   paint-order: stroke fill;
   text-shadow: 0 7px 0 var(--ink);
 }
-.logo span + span { color: #fff; font-size: clamp(2.9rem, 15vw, 4.3rem); transform: rotate(-3deg); }
-.tagline { margin: 18px 0 0; font-size: 1.15rem; font-weight: 700; opacity: 0.9; text-align: center; }
-.menu { width: 100%; display: flex; flex-direction: column; gap: 16px; align-items: center; }
-.menu .big { min-height: 76px; }
+.logo span + span { color: #fff; font-size: min(15vw, 7dvh, 4.3rem); transform: rotate(-3deg); }
+.tagline { margin: 12px 0 0; font-size: 1.15rem; font-weight: 700; opacity: 0.9; text-align: center; }
+.menu { width: 100%; display: flex; flex-direction: column; gap: 14px; align-items: center; }
+.menu .big { min-height: 70px; }
 
 /* ---------- how to / names ---------- */
-.howto, .names { justify-content: center; gap: 18px; }
-.howto ol { margin: 0; padding-left: 1.3em; font-size: 1.1rem; line-height: 1.35; display: flex; flex-direction: column; gap: 8px; }
+.names { justify-content: center; gap: 18px; }
+.rules-card {
+  width: 100%;
+  padding: 10px 14px 12px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.rules-card h3 { margin: 0 0 4px; font-size: 1.05rem; font-weight: 800; color: var(--gold); text-align: center; }
+.rules-card ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 3px; }
+.rules-card li { display: flex; gap: 10px; align-items: center; font-size: 0.98rem; line-height: 1.25; }
+.rules-card .ri { width: 1.5em; text-align: center; flex-shrink: 0; font-size: 1.1rem; }
+.rules-card b { color: #fff; font-weight: 800; }
 .name-in { width: 100%; }
 .name-in input {
   width: 100%;
@@ -294,4 +305,14 @@ body[data-curtain='1'] { background: repeating-linear-gradient(135deg, rgba(255,
   h2 { font-size: 1.3rem; }
   .hint { font-size: 0.88rem; }
   .big { min-height: 52px; font-size: 1.15rem; }
+}
+
+@media (max-height: 720px) {
+  .tagline { display: none; }
+  .logo-wrap { margin-top: 0; }
+  .rules-card { padding: 8px 12px 10px; }
+  .rules-card li { font-size: 0.88rem; line-height: 1.18; }
+  .menu { gap: 10px; }
+  .menu .big { min-height: 56px; }
+  .menu .big small { display: none; }
 }
